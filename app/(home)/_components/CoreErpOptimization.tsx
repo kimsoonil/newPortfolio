@@ -21,7 +21,7 @@ export default function CoreErpOptimization(){
    <tr><th scope="row">전체 응답 수</th><td>{n(first.all.requests)}건</td><td>{n(previous.all.requests)}건</td><td>{n(current.all.requests)}건</td></tr>
   </tbody></table></div>
   <p>이전 중앙값·쓰기 회귀와 실패 후보도 원본에 보존했습니다. 인접한 두 열이 같은 날의 기준·최종 비교이며 최초 열은 이전 날짜의 참고값입니다. 같은 대기 시간을 두는 closed-loop 측정이므로 완료 요청·사이클 수는 달라집니다. 오류·재고·업무별 원본도 공개합니다.</p>
-  <p className="measurement-note">동일 설정의 각 1회 로컬 관측입니다. 중복 조회·집계 갱신과 인덱스 유지 비용은 확인했지만 JVM·OS·온도·외부 부하의 기여도를 모두 분리한 것은 아닙니다. 인덱스를 유지하므로 상태 변경의 HOT 제약도 남습니다. 한 SQL은 큰 확정 데이터에서 메모리·임시 파일 비용이 생길 수 있습니다. ERP는 운영 배포 전입니다.</p>
+  <p className="measurement-note">취소 p95는 4.94→4.98ms, 최대 지연은 72.01→90.27ms로 증가했고 최종 분별 p95도 6.95→7.82ms여서 모든 회귀를 해결한 것은 아닙니다. 동일 설정의 각 1회 로컬 관측이며 JVM·OS·온도·외부 부하의 기여도를 모두 분리하지 않았습니다. 인덱스의 HOT 제약과 큰 확정 데이터에서 단일 SQL의 메모리·임시 파일 비용도 남습니다. ERP는 운영 배포 전입니다.</p>
   <div className="text-links"><a href={docs+"soak-write-recovery.md"} target="_blank" rel="noreferrer">추가 원인·수정·실측·재현</a><a href={docs+"evidence/soak-final-comparison.json"} target="_blank" rel="noreferrer">직전 버전 대비 원본</a><a href={docs+"evidence/soak-final/recovery-soak.json"} target="_blank" rel="noreferrer">현재 전체 검증 결과</a><a href={docs+"soak-optimization.md"} target="_blank" rel="noreferrer">이전 읽기 개선·쓰기 회귀 기록</a></div>
  </section>;
 }
