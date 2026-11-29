@@ -16,7 +16,7 @@
 
 ## 프로젝트 구성
 
-- [CoreERP](https://github.com/kimsoonil/CoreERP): 발주·부분 입고·창고별 재고·판매 예약·출고·취소. 공개 GitHub, 구현 화면과 단계별 업무 시연, JUnit 54개·Vitest 61개·Playwright 4개 및 CI 5개 작업 결과를 연결합니다. MVP와 일별 집계 배치 구현·검증 완료이며 운영 배포 전입니다. Docker 로컬 실행 방법은 CoreERP README에 있습니다.
+- [CoreERP](https://github.com/kimsoonil/CoreERP): 발주·부분 입고·창고별 재고·판매 예약·출고·취소. 공개 GitHub, 구현 화면과 단계별 업무 시연, JUnit 57개·Vitest 61개·Playwright 4개 및 CI 5개 작업 결과를 연결합니다. MVP와 일별 집계 배치 구현·검증 완료이며 운영 배포 전입니다. Docker 로컬 실행 방법은 CoreERP README에 있습니다.
 - 물류 대시보드: 모의 차량 데이터의 Canvas 시각화와 비동기 갱신 처리. 공개 데모 연결.
 - 민원똑똑: 정적 민원 검색·모의 채팅 프로토타입. 실제 AI·인증·발급 미연동.
 - 영웅합전서: 한국사 영웅 조합 디펜스 웹 게임.

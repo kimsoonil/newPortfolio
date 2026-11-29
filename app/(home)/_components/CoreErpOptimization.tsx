@@ -1,24 +1,27 @@
-import result from "../../../public/evidence/coreerp-soak-comparison.json";
+import previousResult from "../../../public/evidence/coreerp-soak-comparison.json";
+import result from "../../../public/evidence/coreerp-final-comparison.json";
 const docs="https://github.com/kimsoonil/CoreERP/blob/main/docs/";
 const n=(v:number)=>v.toLocaleString("ko-KR");
 export default function CoreErpOptimization(){
-  const b=result.before, a=result.after;
-  return <section className="case-walkthrough" aria-labelledby="optimization-title">
-    <h2 id="optimization-title">지연 증가 분석과 같은 조건의 재측정</h2>
-    <p>이전 요청 원본을 업무별로 나누고 SQL 실행계획을 대조했습니다. 빈 재고 검색의 불필요한 문자열 검사·JOIN을 제거하고, 취소 이력을 제외하는 확정 출고 부분 인덱스를 추가했습니다. 검색 결과·페이지 총건수·재고 정합성은 유지했습니다.</p>
-    <div className="walkthrough-table"><table><caption>15분·8세션·조회 6개/쓰기 2개 · 같은 대기 시간·새 임시 DB</caption><thead><tr><th>지표</th><th>이전</th><th>개선 후</th></tr></thead><tbody>
-      <tr><th scope="row">전체 응답 수</th><td>{n(b.all.requests)}건</td><td>{n(a.all.requests)}건</td></tr>
-      <tr><th scope="row">전체 p50</th><td>{b.all.p50Ms}ms</td><td>{a.all.p50Ms}ms</td></tr>
-      <tr><th scope="row">전체 p95</th><td>{b.all.p95Ms}ms</td><td>{a.all.p95Ms}ms</td></tr>
-      <tr><th scope="row">재고 조회 · 마지막 1분 p95</th><td>{b.operations.inventory.lastFullMinute.p95Ms}ms</td><td>{a.operations.inventory.lastFullMinute.p95Ms}ms</td></tr>
-      <tr><th scope="row">매출 조회 · 마지막 1분 p95</th><td>{b.operations.salesReport.lastFullMinute.p95Ms}ms</td><td>{a.operations.salesReport.lastFullMinute.p95Ms}ms</td></tr>
-      <tr><th scope="row">주문 예약 · 전체 p95</th><td>{b.operations.reserve.overall.p95Ms}ms</td><td>{a.operations.reserve.overall.p95Ms}ms</td></tr>
-      <tr><th scope="row">출고 · 전체 p95</th><td>{b.operations.ship.overall.p95Ms}ms</td><td>{a.operations.ship.overall.p95Ms}ms</td></tr>
-      <tr><th scope="row">출고 취소 · 전체 p95</th><td>{b.operations.cancelShipment.overall.p95Ms}ms</td><td>{a.operations.cancelShipment.overall.p95Ms}ms</td></tr>
-    </tbody></table></div>
-    <p>완료된 요청 수는 응답 후 다음 요청을 보내는 방식이라 달라집니다. 쓰기 작업도 같은 인덱스를 유지하는 비용을 포함해 검사했고, 개선 후에도 예상 밖 오류 0·최종 현재고 100,000·예약 0·재고 불변식 위반 0을 확인했습니다.</p>
-    <p>전체 p95는 28.85% 줄었지만 p50와 쓰기 p95는 증가했습니다. 완료 업무 사이클도 8,618→8,404개로 줄었습니다. 부분 인덱스의 추가 WAL 쓰기는 별도 실험에서 관측했으며, HTTP 회귀 전체의 원인은 분리하지 못했습니다. 개선 후 분별 p95도 7.35→8.46ms로 늘어, 지연 증가가 완전히 사라졌다는 결론은 내리지 않습니다.</p>
-    <p className="measurement-note">각 버전 1회씩 순서대로 실행한 로컬 관측값입니다. 원래 실행의 JVM·OS·플랜 전환 기여도를 모두 분리한 결과는 아닙니다. 진단 SQL의 개선 배수를 운영 처리량으로 해석하지 않습니다. ERP는 운영 배포 전입니다.</p>
-    <div className="text-links"><a href={docs+"soak-optimization.md"} target="_blank" rel="noreferrer">원인 근거·SQL·측정 조건</a><a href={docs+"evidence/soak-comparison.json"} target="_blank" rel="noreferrer">업무별 전후 비교 원본</a><a href={docs+"evidence/soak-after/recovery-soak.json"} target="_blank" rel="noreferrer">개선 후 전체 검증 결과</a></div>
-  </section>;
+ const first=previousResult.before, previous=result.before, current=result.after;
+ const rows:[string,number,number,number][]=[
+  ["전체 p50",first.all.p50Ms,previous.all.p50Ms,current.all.p50Ms],
+  ["전체 p95",first.all.p95Ms,previous.all.p95Ms,current.all.p95Ms],
+  ["재고 조회 · 마지막 1분 p95",first.operations.inventory.lastFullMinute.p95Ms,previous.operations.inventory.lastFullMinute.p95Ms,current.operations.inventory.lastFullMinute.p95Ms],
+  ["매출 조회 · 마지막 1분 p95",first.operations.salesReport.lastFullMinute.p95Ms,previous.operations.salesReport.lastFullMinute.p95Ms,current.operations.salesReport.lastFullMinute.p95Ms],
+  ["주문 예약 · 전체 p95",first.operations.reserve.overall.p95Ms,previous.operations.reserve.overall.p95Ms,current.operations.reserve.overall.p95Ms],
+  ["출고 · 전체 p95",first.operations.ship.overall.p95Ms,previous.operations.ship.overall.p95Ms,current.operations.ship.overall.p95Ms],
+  ["출고 취소 · 전체 p95",first.operations.cancelShipment.overall.p95Ms,previous.operations.cancelShipment.overall.p95Ms,current.operations.cancelShipment.overall.p95Ms],
+ ];
+ return <section className="case-walkthrough" aria-labelledby="optimization-title">
+  <h2 id="optimization-title">p50·쓰기 회귀의 추가 분석과 재측정</h2>
+  <p>2026년 11월 29일, 매출 세 조회를 한 SQL·한 스냅샷으로 통합하고 계정 상태 조회와 같은 날짜의 집계 버전 중복 갱신을 줄였습니다. 인덱스 제거 후보는 읽기 지연이 커져 채택하지 않았고 최종안에는 인덱스를 유지했습니다. 금액·기간 경계·취소·순위·상위 100개 결과와 변경 감지 버전을 검증했습니다.</p>
+  <div className="walkthrough-table"><table><caption>각 15분·8세션·조회 작업 6개/쓰기 2개 · 단위 ms</caption><thead><tr><th>지표</th><th>최초 · 11/28</th><th>기준 재측정 · 11/29</th><th>최종 · 11/29</th></tr></thead><tbody>
+   {rows.map(([label,a,b,c])=><tr key={label}><th scope="row">{label}</th><td>{a}</td><td>{b}</td><td>{c}</td></tr>)}
+   <tr><th scope="row">전체 응답 수</th><td>{n(first.all.requests)}건</td><td>{n(previous.all.requests)}건</td><td>{n(current.all.requests)}건</td></tr>
+  </tbody></table></div>
+  <p>이전 중앙값·쓰기 회귀와 실패 후보도 원본에 보존했습니다. 인접한 두 열이 같은 날의 기준·최종 비교이며 최초 열은 이전 날짜의 참고값입니다. 같은 대기 시간을 두는 closed-loop 측정이므로 완료 요청·사이클 수는 달라집니다. 오류·재고·업무별 원본도 공개합니다.</p>
+  <p className="measurement-note">동일 설정의 각 1회 로컬 관측입니다. 중복 조회·집계 갱신과 인덱스 유지 비용은 확인했지만 JVM·OS·온도·외부 부하의 기여도를 모두 분리한 것은 아닙니다. 인덱스를 유지하므로 상태 변경의 HOT 제약도 남습니다. 한 SQL은 큰 확정 데이터에서 메모리·임시 파일 비용이 생길 수 있습니다. ERP는 운영 배포 전입니다.</p>
+  <div className="text-links"><a href={docs+"soak-write-recovery.md"} target="_blank" rel="noreferrer">추가 원인·수정·실측·재현</a><a href={docs+"evidence/soak-final-comparison.json"} target="_blank" rel="noreferrer">직전 버전 대비 원본</a><a href={docs+"evidence/soak-final/recovery-soak.json"} target="_blank" rel="noreferrer">현재 전체 검증 결과</a><a href={docs+"soak-optimization.md"} target="_blank" rel="noreferrer">이전 읽기 개선·쓰기 회귀 기록</a></div>
+ </section>;
 }

@@ -1,13 +1,13 @@
 {
   "project": "CoreERP — ERP·SCM 통합관리",
-  "verifiedAt": "2026-11-28",
+  "verifiedAt": "2026-11-29",
   "status": "MVP and daily summary batch implemented and tested; NOT deployed to an external production server",
   "repository": "https://github.com/kimsoonil/CoreERP",
   "sourceVisibility": "public",
-  "verifiedCodeCommit": "6aa7e4d569e29578ee44d889297acee39e8eb1d2",
-  "ciRun": "https://github.com/kimsoonil/CoreERP/actions/runs/46149494559",
+  "verifiedCodeCommit": "52d50b0bbca59ae52d17dc5de1b64c3649ac910a",
+  "ciRun": "https://github.com/kimsoonil/CoreERP/actions/runs/46219138077",
   "tests": {
-    "junitMockMvc": 54,
+    "junitMockMvc": 57,
     "vitest": 61,
     "playwright": 4
   },
@@ -98,13 +98,13 @@
     "limitations": "jsdom component tests do not replace browser layout or database transaction tests"
   },
   "coverage": {
-    "scope": "Java 21 fresh PostgreSQL 18.7 remeasured after SQL regression test; React previous unchanged-source V8 measurement retained, current CI passed; Playwright NOT included",
+    "scope": "Java 21 fresh PostgreSQL 18.7 clean verify after single-report and source revision tests; React source unchanged, prior V8 evidence retained; Playwright NOT included",
     "java": {
       "tool": "JaCoCo 0.8.14",
       "lineBefore": 82.43,
-      "lineAfter": 85.46,
+      "lineAfter": 85.65,
       "branchBefore": 71.94,
-      "branchAfter": 77.55,
+      "branchAfter": 78.0,
       "includes": "All compiled application classes; SQL/XML coverage not measured"
     },
     "react": {
@@ -338,5 +338,32 @@
     "documentation": "https://github.com/kimsoonil/CoreERP/blob/main/docs/soak-optimization.md",
     "comparison": "https://github.com/kimsoonil/CoreERP/blob/main/docs/evidence/soak-comparison.json",
     "remaining": "Per-minute increase remains (7.35 to 8.46ms); API write latency regression not fully isolated; single chronological run per version, no production SLA"
+  },
+  "writeRecovery": {
+    "conditionsEqual": true,
+    "before": {
+      "requests": 143710,
+      "p50Ms": 4.22,
+      "p95Ms": 8.14,
+      "p99Ms": 9.61,
+      "maxMs": 72.01
+    },
+    "after": {
+      "requests": 144709,
+      "p50Ms": 4.06,
+      "p95Ms": 7.63,
+      "p99Ms": 9.09,
+      "maxMs": 90.27
+    },
+    "completedCycles": 8392,
+    "unexpectedErrors": 0,
+    "finalStock": {
+      "onHand": 100000,
+      "reserved": 0
+    },
+    "invalidInventoryRows": 0,
+    "documentation": "https://github.com/kimsoonil/CoreERP/blob/main/docs/soak-write-recovery.md",
+    "comparison": "https://github.com/kimsoonil/CoreERP/blob/main/docs/evidence/soak-final-comparison.json",
+    "limitations": "Single chronological run per version, shared host; cancellation p95 +0.04ms and maximum latency increased, minute drift remains; Node-mismatched run excluded; ERP NOT production deployed"
   }
 }
