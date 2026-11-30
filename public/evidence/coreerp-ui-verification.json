@@ -1,0 +1,54 @@
+{
+  "verifiedAt": "2026-11-30",
+  "sourceCommit": "11a67256cf7f3fb8043d68d921448fc1f8896ce5",
+  "ciRun": "https://github.com/kimsoonil/CoreERP/actions/runs/46405348195",
+  "ciConclusion": "success",
+  "ciJobs": {
+    "backend": "success",
+    "frontend": "success",
+    "browser": "success",
+    "docker": "success",
+    "sql-performance": "success"
+  },
+  "tests": {
+    "java": 62,
+    "react": 69,
+    "playwright": 4,
+    "total": 135,
+    "netlifyConfigurationSeparate": 3
+  },
+  "reactCoverage": {
+    "lines": 96.13,
+    "coveredLines": 398,
+    "totalLines": 414,
+    "branches": 91.92,
+    "coveredBranches": 353,
+    "totalBranches": 384,
+    "scope": "All source TS/TSX; excludes tests, setup and type declarations; Playwright not included; local and CI percentages match"
+  },
+  "demo": "https://coreerp-soonil.netlify.app/",
+  "deploymentId": "6b0d571fd0a6bbaf7faae1e4",
+  "status": "Owner-only free demo; business production pending",
+  "changes": [
+    "Task-grouped permission-filtered navigation",
+    "Current page in top bar; keyboard skip link and focus",
+    "Dashboard links to product, inventory and reservation lists",
+    "Compact server table with Korean pagination; unsupported client sorting and column filtering disabled",
+    "admin default username, empty password with current-password autocomplete",
+    "Username max 40 with ASCII account allowlist including paste and IME composition end",
+    "Password max 72 characters and UTF-8 bytes; Hangul rejected with visible error without altering secret"
+  ],
+  "remoteChecks": {
+    "productPagination": [
+      "1–25 / 10,001건",
+      "26–50 / 10,001건"
+    ],
+    "mobileViewportWidth": 390,
+    "mobileDocumentWidth": 390
+  },
+  "notes": [
+    "Existing owner-only access unchanged",
+    "No backend or database change in this UI release",
+    "Local historical performance measurements are not remote free-host performance"
+  ]
+}
