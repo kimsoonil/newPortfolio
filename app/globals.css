@@ -250,3 +250,7 @@ body { background:#fff; color:#172329; }
 #document-mobile{scroll-margin-top:100px}
 
 #stock-reports-mobile{scroll-margin-top:100px}
+
+#operations-mobile{scroll-margin-top:100px}
+
+@media(min-width:1000px){.operations-review-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
