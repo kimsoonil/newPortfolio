@@ -16,7 +16,7 @@
 
 ## 프로젝트 구성
 
-- [CoreERP](https://github.com/kimsoonil/CoreERP): 발주·부분 입고·창고별 재고·판매 예약·출고·취소. 공개 GitHub, 구현 화면과 단계별 업무 시연, JUnit 62개·Vitest 74개·Playwright 5개 및 CI 5개 작업 결과를 연결합니다. MVP와 일별 집계 배치 구현·검증 완료이며 운영 배포 전입니다. Docker 로컬 실행 방법은 CoreERP README에 있습니다.
+- [CoreERP](https://github.com/kimsoonil/CoreERP): 발주·부분 입고·창고별 재고·판매 예약·출고·취소. 공개 GitHub, 구현 화면과 단계별 업무 시연, JUnit 62개·Vitest 80개·Playwright 6개 및 CI 5개 작업 결과를 연결합니다. MVP와 일별 집계 배치 구현·검증 완료이며 운영 배포 전입니다. Docker 로컬 실행 방법은 CoreERP README에 있습니다.
 - 물류 대시보드: 모의 차량 데이터의 Canvas 시각화와 비동기 갱신 처리. 공개 데모 연결.
 - 민원똑똑: 정적 민원 검색·모의 채팅 프로토타입. 실제 AI·인증·발급 미연동.
 - 영웅합전서: 한국사 영웅 조합 디펜스 웹 게임.
@@ -73,3 +73,6 @@ WAL 이름 있는 지점 복구, 전체 API·DB 프로세스 장애 복구와 15
 
 
 2026-12-01 업무 폼 후속 반영: 모바일 발주 입력·부분 입고·판매 주문 출고 상세 화면 3장과 문서 번호 바로 열기, 수량·단가/초과 입고 검증, 선택값 표시 개선을 추가했습니다. [최신 CI](https://github.com/kimsoonil/CoreERP/actions/runs/46577184886)는 5개 작업 모두 성공, Java 62·React 74·Playwright 5개(총 141개), React 라인 96.91%(409/422)·분기 92.82%. 소유자 전용 무료 데모·업무용 운영 배포 전을 유지합니다. 원격 배포본 확인과 CI 390px 검증 범위를 구분했습니다.
+
+
+2026-12-01 상품·재고·매출 후속 반영: 390px 실제 CI 화면 3장, SKU 수정/상세·수량 보호·빠른 기간·차트 선택·조회 오류 개선을 추가했습니다. [최신 CI](https://github.com/kimsoonil/CoreERP/actions/runs/46579645323) 5개 작업 모두 성공. Java 62·React 80·Playwright 6개(총 148개), React 라인 97.30%(433/445)·분기 93.75%. 소유자 전용 무료 데모·업무용 운영 배포 전 상태와 기존 게임 데이터를 유지했습니다.
