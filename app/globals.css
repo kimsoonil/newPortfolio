@@ -256,3 +256,7 @@ body { background:#fff; color:#172329; }
 @media(min-width:1000px){.operations-review-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 #session-recovery{scroll-margin-top:100px}
+/* Both release evidence images are desktop captures; preserve each complete table. */
+#session-recovery .case-screen-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#session-recovery .case-screen-grid img{height:auto;aspect-ratio:1470/690;object-fit:contain}
+@media(max-width:760px){#session-recovery .case-screen-grid{grid-template-columns:1fr}}
