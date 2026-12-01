@@ -153,10 +153,10 @@ export const PROJECTS: Project[] = [
     image: "/coreerp-ui-dashboard.jpg",
     demo: "https://coreerp-soonil.netlify.app/",
     github: "https://github.com/kimsoonil/CoreERP",
-    description: "React·TypeScript와 Java·Spring Boot·MyBatis·PostgreSQL로 발주·부분 입고·창고별 재고·판매 예약·출고·취소를 구현했습니다. 4개 역할 권한과 감사 로그를 적용하고, 동시 요청·장애 롤백·SQL 집계를 검증했습니다. 소유자 전용 무료 데모를 배포했으며 업무용 운영 배포 전입니다.",
+    description: "React·TypeScript와 Java·Spring Boot·MyBatis·PostgreSQL로 발주·부분 입고·창고별 재고·판매 예약·출고·취소를 구현했습니다. 4개 역할 권한과 감사 로그를 적용하고, 동시 요청·장애 롤백·SQL 집계를 검증했습니다. 소유자 전용 운영 주소에 배포하고 합성 데이터의 전체 거래 흐름을 검증했습니다. 무료 휴면 제한이 있으며 실제 업무 데이터 운영은 별도 검증 대상입니다.",
     technologies: ["React", "TypeScript", "MUI DataGrid", "Java 21", "Spring Boot", "MyBatis", "PostgreSQL", "Spring Security", "Docker", "Testcontainers", "GitHub Actions"],
-    role: "개인 프로젝트 · 자체 설계·개발", period: "소유자 전용 무료 데모 · 업무용 운영 배포 전",
-    highlights: ["발주 승인·부분 입고·창고 재고·판매 예약·출고·취소", "JUnit 62개·Vitest 88개·Playwright 7개 및 CI 5개 작업 통과"],
+    role: "개인 프로젝트 · 자체 설계·개발", period: "소유자 전용 운영 주소 배포 · 합성 데이터",
+    highlights: ["발주 승인·부분 입고·창고 재고·판매 예약·출고·취소", "JUnit 62개·Vitest 101개·Playwright 10개 및 CI 5개 작업 통과"],
   },
   {
     title: "물류 모니터링 대시보드",
