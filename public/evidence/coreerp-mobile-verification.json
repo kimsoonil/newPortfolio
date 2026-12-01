@@ -1,0 +1,58 @@
+{
+  "verifiedAt": "2026-12-01",
+  "sourceCommit": "a75f46ab18ba5b293c541576f32d87af9ef6cddf",
+  "frontendDeploymentCommit": "c99a989f9524ce3ab9de36ff16473e0259812ba8",
+  "ciRun": "https://github.com/kimsoonil/CoreERP/actions/runs/46573123835",
+  "ciConclusion": "success",
+  "ciJobs": {
+    "backend": "success",
+    "sql-performance": "success",
+    "frontend": "success",
+    "docker": "success",
+    "browser": "success"
+  },
+  "tests": {
+    "java": 62,
+    "react": 70,
+    "playwright": 4,
+    "total": 136,
+    "netlifyConfigurationSeparate": 3
+  },
+  "reactCoverage": {
+    "lines": 96.86,
+    "coveredLines": 402,
+    "totalLines": 415,
+    "branches": 91.92,
+    "coveredBranches": 353,
+    "totalBranches": 384,
+    "scope": "All source TS/TSX; excludes tests, setup and type declarations; Playwright not included; local and CI percentages match"
+  },
+  "initialFailure": {
+    "run": "https://github.com/kimsoonil/CoreERP/actions/runs/46562770649",
+    "job": "browser",
+    "cause": "Mobile test attempted to click a navigation link without opening the newly collapsed menu",
+    "correction": "Open menu; assert expanded state, navigation auto-close, restricted menus and API permissions; check 320px document overflow",
+    "correctedRun": "https://github.com/kimsoonil/CoreERP/actions/runs/46573123835"
+  },
+  "remoteChecks": {
+    "ownerLogin": "success",
+    "mobileViewport": 390,
+    "mobileDocumentWidth": 390,
+    "passwordMaxLength": 40,
+    "normalHelperCount": 1,
+    "menuOpenAndClose": "verified",
+    "autoCloseAfterNavigation": "verified",
+    "screenshots": "Actual owner demo, synthetic data"
+  },
+  "ciMobileCheck": {
+    "viewportWidth": 320,
+    "viewportHeight": 740,
+    "noDocumentHorizontalOverflow": true,
+    "role": "WAREHOUSE"
+  },
+  "deploymentId": "6b0e331d8de56f1d6c85ad2d",
+  "demo": "https://coreerp-soonil.netlify.app/",
+  "status": "Owner-only free demo; business production pending",
+  "password": "Never included; default username only; browser current-password autocomplete",
+  "data": "Synthetic personal project; existing game and Supabase data untouched"
+}
